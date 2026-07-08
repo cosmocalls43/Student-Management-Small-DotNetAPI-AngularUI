@@ -1,0 +1,139 @@
+<div class="container-fluid px-4">
+    <h2 class="mb-4 text-center">Student Management Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- COLUMN 8: STUDENT LIST TABLE -->
+        <div class="col-lg-8">
+            <div class="card bg-warning text-dark h-100 shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-people-fill me-2"></i>Student Records</h5>
+                </div>
+                <div class="card-body bg-white p-0 m-2 rounded overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped mb-0 vertical-align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Contact</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Location</th>
+                                    <th scope="col" class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample Row populated with your object data -->
+                                @for(student of studentList; track $index){
+                                <tr>
+                                    <td class="fw-bold">{{student.studentId}}</td>
+                                    <td>{{student.studName}}</td>
+                                    <td>{{student.mobileNo}}</td>
+                                    <td>{{student.email}}</td>
+                                    <td>
+                                        <small
+                                            class="d-block text-muted">{{student.addressLine1}},{{student.addressLine2}},{{student.pincode}}</small>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm gap-2" role="group">
+                                            <button type="button" class="btn btn-primary" title="Edit"><i
+                                                    class="bi bi-pencil-square"
+                                                    (click)="editRecord(student.studentId)">Edit</i></button>
+                                            <button type="button" class="btn btn-danger" title="Delete"><i
+                                                    class="bi bi-trash-fill"
+                                                    (click)="deleteRecord( student.studentId)">Delete</i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMN 4: STUDENT FORM -->
+        <div class="col-lg-4">
+            <div class="card bg-warning text-dark shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Manage Student</h5>
+                </div>
+                <div class="card-body bg-white m-2 rounded">
+                    <form>
+                        <!-- Student ID (Hidden or Read-Only for Auto-increment) -->
+                        <div class="mb-2">
+                            <label for="studentId" class="form-label small fw-bold mb-1">Student ID</label>
+                            <input type="text" [(ngModel)]="studentObj.studentId" class="form-control form-control-sm"
+                                id="studentId" readonly name="studentId">
+                        </div>
+
+                        <!-- Student Name -->
+                        <div class="mb-2">
+                            <label for="studName" class="form-label small fw-bold mb-1">Student Name</label>
+                            <input type="text" [(ngModel)]="studentObj.studName" class="form-control form-control-sm"
+                                id="studName" name="studName" placeholder="Enter name" required>
+                        </div>
+
+                        <!-- Mobile No & Email (Row) -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label for="mobileNo" class="form-label small fw-bold mb-1">Mobile No</label>
+                                <input type="tel" [(ngModel)]="studentObj.mobileNo" class="form-control form-control-sm"
+                                    id="mobileNo" name="mobileNo" placeholder="Mobile no">
+                            </div>
+                            <div class="col-6">
+                                <label for="email" class="form-label small fw-bold mb-1">Email</label>
+                                <input type="email" [(ngModel)]="studentObj.email" class="form-control form-control-sm"
+                                    id="email" name="email" placeholder="Email address">
+                            </div>
+                        </div>
+
+                        <!-- Address Line 1 -->
+                        <div class="mb-2">
+                            <label for="addressLine1" class="form-label small fw-bold mb-1">Address Line 1</label>
+                            <input type="text" [(ngModel)]="studentObj.addressLine1"
+                                class="form-control form-control-sm" id="addressLine1" name="addressLine1"
+                                placeholder="Street/Apartment">
+                        </div>
+
+                        <!-- Address Line 2 -->
+                        <div class="mb-2">
+                            <label for="addressLine2" class="form-label small fw-bold mb-1">Address Line 2</label>
+                            <input type="text" [(ngModel)]="studentObj.addressLine2"
+                                class="form-control form-control-sm" id="addressLine2" name="addressLine2"
+                                placeholder="Locality/Area">
+                        </div>
+
+                        <!-- City, State & Pincode (Row) -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-5">
+                                <label for="city" class="form-label small fw-bold mb-1">City</label>
+                                <input type="text" [(ngModel)]="studentObj.city" class="form-control form-control-sm"
+                                    id="city" name="city" placeholder="City">
+                            </div>
+                            <div class="col-3">
+                                <label for="state" class="form-label small fw-bold mb-1">State</label>
+                                <input type="text" [(ngModel)]="studentObj.state" class="form-control form-control-sm"
+                                    id="state" name="state" placeholder="State">
+                            </div>
+                            <div class="col-4">
+                                <label for="pincode" class="form-label small fw-bold mb-1">Pincode</label>
+                                <input type="text" [(ngModel)]="studentObj.pincode" class="form-control form-control-sm"
+                                    id="pincode" name="pincode" placeholder="Pincode">
+                            </div>
+                        </div>
+
+                        <!-- Form Submission Actions -->
+                        <div class="d-flex gap-2 justify-content-end pt-2 border-top">
+                            <button type="reset" class="btn btn-sm btn-outline-secondary px-3">Clear</button>
+                            <button type="button" (click)="onSaveStud()"
+                                class="btn btn-sm btn-success px-4 fw-bold">Save Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
